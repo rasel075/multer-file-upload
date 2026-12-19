@@ -1,3 +1,6 @@
+const fs = require("fs");
+
+fs.mkdirSync("uploads", { recursive: true });
 
 const express = require("express");
 const multer = require("multer");
