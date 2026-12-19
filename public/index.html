@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multer File Upload System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>File Upload System</h1>
+        <p class="subtitle">Upload your files easily</p>
+
+        <!-- Single File Upload -->
+        <div class="upload-box">
+            <h2>Single File Upload</h2>
+
+            <form action="/single" method="POST"
+                  enctype="multipart/form-data">
+
+                <input type="file" name="file" required>
+
+                <button type="submit">
+                    Upload Single File
+                </button>
+            </form>
+        </div>
+
+        <!-- Multiple File Upload -->
+        <div class="upload-box">
+            <h2>Multiple File Upload</h2>
+
+            <form action="/multiple" method="POST"
+                  enctype="multipart/form-data">
+
+                <input type="file" name="files" multiple required>
+
+                <button type="submit">
+                    Upload Multiple Files
+                </button>
+            </form>
+        </div>
+
+    </div>
+
+</body>
+</html>
