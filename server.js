@@ -1,7 +1,5 @@
+
 const fs = require("fs");
-
-fs.mkdirSync("uploads", { recursive: true });
-
 const express = require("express");
 const multer = require("multer");
 const path = require("path");
@@ -9,13 +7,18 @@ const path = require("path");
 const app = express();
 const PORT = 3000;
 
+// Automatically create uploads folder
+const uploadDir = path.join(__dirname, "uploads");
+
+fs.mkdirSync(uploadDir, { recursive: true });
+
 // Serve static files
-app.use(express.static("public"));
+app.use(express.static(path.join(__dirname, "public")));
 
 // Multer storage configuration
 const storage = multer.diskStorage({
     destination: (req, file, cb) => {
-        cb(null, "uploads/");
+        cb(null, uploadDir);
     },
 
     filename: (req, file, cb) => {
